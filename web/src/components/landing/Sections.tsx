@@ -36,7 +36,7 @@ const LAYERS = [
   { name: "LangGraph core", color: "var(--color-layer-agent)", items: ["Planner: intent classification", "Retriever: vector search", "Responder: answer synthesis", "MemorySaver keyed by thread_id"] },
   { name: "Retrieval", color: "var(--color-layer-retrieval)", items: ["Qdrant Cloud (cosine, top-15)", "FlashRank cross-encoder (top-5)", "Graceful fallback to Qdrant order"] },
   { name: "LLM gateway", color: "var(--color-layer-gateway)", items: ["LiteLLM router (in-process, open source)", "Groq gpt-oss-120b (primary)", "Groq gpt-oss-20b (fallback)", "2 retries · exact-match cache"] },
-  { name: "Ingestion", color: "var(--color-layer-ingest)", items: ["PDF · HTML · TXT · DOCX · PPTX, parsed locally", "Paragraph chunker (≤1500 chars)", "Gemini embeddings, 3072-d"] },
+  { name: "Ingestion", color: "var(--color-layer-ingest)", items: ["PDF · HTML · TXT · DOCX · PPTX, parsed locally", "Overlapping chunks (≤1500 chars)", "Gemini embeddings, 3072-d"] },
   { name: "Observability", color: "var(--color-layer-obs)", items: ["Pydantic Logfire spans", "LangSmith agent traces", "Gateway fallback warnings"] },
   { name: "Evaluation", color: "var(--color-layer-evals)", items: ["Golden set: 15 RAG + 6 guardrail", "RAGAS with a separate judge key", "Tool correctness (Jaccard)"] },
 ];

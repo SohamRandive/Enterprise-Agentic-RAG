@@ -1,5 +1,6 @@
 import setupJson from "@/data/setup.json";
 import ragasJson from "@/data/ragas.json";
+import ragasPreviousJson from "@/data/ragas-previous.json";
 import goldenJson from "@/data/golden.json";
 import type { GoldenDataset } from "@/lib/types";
 
@@ -8,7 +9,10 @@ export type SetKey = "top15_vector" | "top5_vector" | "top5_rerank";
 type Trio = Record<SetKey, number>;
 interface Doc { name: string; label: "true" | "noisy"; chunks: number; overCap: number; maxChars: number }
 interface Setup {
+  /** Guardrail benchmark. */
   measuredAt: string;
+  /** Index contents, routing and retrieval. */
+  indexMeasuredAt: string;
   models: { main: string; fast: string; embedding: string; reranker: string };
   guard: { threshold: number; harmModel: string };
   collection: string;
@@ -32,6 +36,8 @@ interface Ragas {
 export const SETUP = setupJson as unknown as Setup;
 /** Written by web/scripts/measure-ragas.py. */
 export const RAGAS = ragasJson as unknown as Ragas;
+/** The same four metrics before the splitter, prompt and planner changes. Same questions and judges. */
+export const RAGAS_PREVIOUS = ragasPreviousJson as unknown as Ragas;
 export const GOLDEN = goldenJson as GoldenDataset;
 
 export const pct = (v: number, d = 0) => `${(v * 100).toFixed(d)}%`;

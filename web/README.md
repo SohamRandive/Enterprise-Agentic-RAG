@@ -2,9 +2,9 @@
 
 A Next.js 16 frontend for the Enterprise Agentic RAG backend. It has a scroll-driven 3D landing page, an agent console that shows every answer's route, reasoning steps and sources, and an eval runner that mirrors `evals/app.py`.
 
-The Python backend (FastAPI, NeMo Guardrails, LangGraph, Qdrant + FlashRank, LiteLLM gateway, Logfire), the Streamlit UIs and the RAGAS suite are unchanged by it.
+The Python backend (FastAPI, NeMo Guardrails, LangGraph, Qdrant + FlashRank, LiteLLM gateway, Logfire), the Streamlit UIs and the RAGAS suite run on their own; see the backend changes below.
 
-> **Backend changes.** To run on free tiers, these backend files were changed: `app/gateway/client.py` (Portkey → LiteLLM), `app/config.py` (model and guardrail settings), `app/guardrails/` (three layers: embedding matching, keywords, LLM harm classifier), `app/main.py` (`/guardrails-check`), `evals/metrics.py` (judge model setting) and the requirements files.
+> **Backend changes.** To run on free tiers, these backend files were changed: `app/gateway/client.py` (Portkey → LiteLLM), `app/config.py` (model and guardrail settings), `app/guardrails/` (three layers: embedding matching, keywords, LLM harm classifier), `app/main.py` (`/guardrails-check`), `evals/metrics.py` (judge model setting) and the requirements files. To improve answer quality: `app/ingestion/` (chunk size limit, overlap and document label), `app/agents/nodes/responder.py` (answers only from the documents) and `planner.py` (routing rules, output clean-up). Set `QDRANT_COLLECTION` to use a collection other than `enterprise_rag`.
 
 ```
 Browser ──► Next.js (Vercel)                       FastAPI container (any Docker host)

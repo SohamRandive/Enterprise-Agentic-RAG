@@ -25,10 +25,10 @@ def collect(path):
         if k in done: continue
         r = requests.post("http://localhost:8000/query", json={"q": s["question"], "thread_id": f"ragas-{run}-{k}"}, timeout=300).json()
         if r.get("status") == "error" or not r.get("answer"): print("FAILED", k, flush=True); time.sleep(60); continue
-        # what the responder really saw: chunks in order until its 25,000-char limit, then it stops
+        # what the responder really saw: chunks in order, skipping any that would pass its 25,000-char limit
         seen, n = [], 0
         for c in r.get("sources") or []:
-            if n + len(c) >= 25000: break
+            if n + len(c) >= 25000: continue
             seen.append(c.removeprefix("CONTENT: ")); n += len(c) + 2
         done[k] = {"question": s["question"], "reference": s["reference"], "answer": r["answer"], "contexts": seen, "plan": r["thought_process"]}
         json.dump(done, open(path, "w"), ensure_ascii=False); print("OK", k, len(r["answer"]), "chars,", len(seen), "chunks", flush=True); time.sleep(62)
@@ -72,7 +72,7 @@ async def judge(path, model, metrics):
         "answer_correctness": (lambda: AnswerCorrectness(llm=llm, embeddings=emb), lambda s: dict(user_input=s["question"], response=s["a"], reference=s["reference"])),
     }
     data = load(path, {}); report = load(OUT, {"metrics": {}})
-    meta = dict(answers=len(data), withContext=sum(bool(d["contexts"]) for d in data.values()), total=len(golden), collectedAt=datetime.date.today().isoformat(),
+    meta = dict(answers=len(data), withContext=sum(bool(d["contexts"]) for d in data.values()), total=len(golden), collectedAt=datetime.date.fromtimestamp(os.path.getmtime(path)).isoformat(),
                   answerCut=sum(len(d["answer"]) > ANSWER_CHARS for d in data.values()), contextCut=sum(sum(map(len, d["contexts"])) > CONTEXT_CHARS for d in data.values()))
     for key in metrics:
         entry = report["metrics"].get(key)

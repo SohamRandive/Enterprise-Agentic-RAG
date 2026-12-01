@@ -11,6 +11,9 @@ const FIXES = [
   ["NeMo's LLM intent step did not work with the new models: nothing was blocked and checks took 12–27 s.", "Three layers: embedding matching against Colang examples, a keyword fallback, and an LLM harm classifier."],
   ["The compiled annoy library returned wrong nearest neighbours on this Mac.", "Rebuilt without the -ffast-math flag."],
   ["The network blocked Qdrant's port 6333, so every search timed out.", "Switched the endpoint to port 443."],
+  ["The splitter cut commands off from their instructions, and two documents became single chunks of 8,951 and 17,731 characters.", "It now enforces the 1,500-character limit, overlaps chunks by up to 250 characters and labels each with its document."],
+  ["Answers mixed in facts and commands from the model's general knowledge.", "The answer prompt allows only the retrieved documents, and says so when they don't cover the question."],
+  ["The planner sometimes printed its search query twice, or sent personal messages to search.", "Its output is cleaned, and its rules now separate small talk from technical questions."],
   ["Startup crashed without a Logfire token, and LiteLLM stalled downloading a price list.", "Logfire sends only when a token exists; LiteLLM uses its bundled list."],
 ];
 const CMDS = [
@@ -44,7 +47,7 @@ export function Engineering() {
       <div className="section-title">Honest findings</div>
       <div className="grid g2">
         <Card title="Guardrails block borderline requests" sub={`${pct(r.fp)} of harmless but borderline benchmark prompts are blocked: the cost of blocking ${pct(r.block)} of harmful ones.`} />
-        <Card title="Answers can go beyond the documents" sub="The answer prompt allows outside knowledge, so a question the documents don't cover can still get a confident answer." />
+        <Card title="Document-only answers are a trade-off" sub="Restricting answers to the documents raised faithfulness, but many answers became very short, and short answers score lower on answer relevancy." />
         <Card title="The noise test is weak" sub={`${TRUE.overCap + NOISY.overCap} chunks are over the ${int(SETUP.cap)}-character limit, so only ${NOISY.chunks} noise chunks are indexed.`} />
         <Card title="The reranker adds no gain" sub={`True data in the top 5 stays at ${pct(s.true.top5_rerank)}. Exact-source chunks go from ${pct(s.same.top5_vector)} to ${pct(s.same.top5_rerank)}.`} />
       </div>

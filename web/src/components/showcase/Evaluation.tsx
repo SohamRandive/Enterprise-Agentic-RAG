@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Axis, Bars, Card, Head, Legend, Mine, Table } from "./bits";
-import { GOLDEN, NOISY, RAGAS, SETUP, TOTAL_CHUNKS, TRUE, dateText, pct, short, type SetKey } from "./data";
+import { GOLDEN, NOISY, RAGAS, RAGAS_PREVIOUS, SETUP, TOTAL_CHUNKS, TRUE, dateText, pct, short, type SetKey } from "./data";
 
 const SETS: [SetKey, string][] = [["top15_vector", "Top 15 · vector search"], ["top5_vector", "Top 5 · vector only"], ["top5_rerank", "Top 5 · after FlashRank"]];
 const METRICS = [
@@ -10,8 +10,18 @@ const METRICS = [
   ["answer_relevancy", "Answer relevancy", "Does the answer address the question that was asked?"],
   ["context_precision", "Context precision", "Are the useful chunks ranked above the irrelevant ones?"],
   ["context_recall", "Context recall", "Does the retrieved context contain what the answer needs?"],
-  ["answer_correctness", "Answer correctness", "Does the answer match the reference answer?"],
 ] as const;
+
+const avg = (v: number[]) => (v.length ? v.reduce((a, b) => a + b, 0) / v.length : null);
+const scoresOf = (r: typeof RAGAS, k: string) => r.metrics[k]?.scores ?? {};
+/** Current and previous mean per metric, plus the previous mean over only the questions scored so far. */
+const COMPARED = METRICS.map(([key, label, about]) => {
+  const now = scoresOf(RAGAS, key);
+  const before = scoresOf(RAGAS_PREVIOUS, key);
+  const n = Object.keys(now).length;
+  return { key, label, about, n, partial: n < (RAGAS.total ?? 0), judge: RAGAS.metrics[key]?.judge, mean: avg(Object.values(now)), before: avg(Object.values(before)), beforeSame: avg(Object.keys(now).map((q) => before[q])) };
+});
+const PARTIAL = COMPARED.filter((c) => c.partial && c.n);
 
 export function Evaluation() {
   const [tab, setTab] = useState<"retrieval" | "ragas">("retrieval");
@@ -22,7 +32,7 @@ export function Evaluation() {
       <Head eyebrow="Evaluation" title="Measured, not just demonstrated">Every number on this page comes from runs of this system and can be reproduced (see Engineering).</Head>
 
       <div className="section-title" style={{ marginTop: 0 }}>Retrieval under noise</div>
-      <div className="provenance"><Mine when={dateText(SETUP.measuredAt)} /></div>
+      <div className="provenance"><Mine when={dateText(SETUP.indexMeasuredAt)} /></div>
       <div className="grid g2">
         <Card title="What the knowledge base contains" sub="Real documentation was deliberately mixed with unrelated documents.">
           <Legend items={[["var(--series-1)", "True documentation"], ["var(--noise)", "Noise documents"]]} />
@@ -48,17 +58,26 @@ export function Evaluation() {
       </div>
 
       <div className="section-title">Answer quality (RAGAS)</div>
-      {RAGAS.collectedAt && <div className="provenance"><Mine when={dateText(RAGAS.collectedAt)} /></div>}
-      <Card title="Answer and retrieval quality" sub={RAGAS.total ? `${RAGAS.withContext}/${RAGAS.total} test questions retrieved context · bar = mean score (0–1)` : "No run saved yet."}>
-        {METRICS.map(([k, l, d]) => {
-          const m = RAGAS.metrics[k];
-          const v = m ? Object.values(m.scores) : [];
-          const complete = !!m && v.length === RAGAS.total;
-          const mean = complete ? v.reduce((a, b) => a + b, 0) / v.length : null;
-          return <Bars key={k} label={l} note={m ? `Judge: ${short(m.judge)}` : "not scored"} values={[mean]} pending={v.length ? `${v.length} of ${RAGAS.total} questions scored so far` : "Not scored yet"} tips={[`${l}\n${d}\n${mean === null ? "Not complete" : `Mean ${mean.toFixed(3)}`}`]} />;
-        })}
+      <div className="provenance">{RAGAS.collectedAt && <Mine when={dateText(RAGAS.collectedAt)} />}</div>
+      <Card title="Answer and retrieval quality" sub={`${RAGAS.withContext}/${RAGAS.total} test questions retrieved context · bar = mean score (0–1)`}>
+        <Legend items={[["var(--series-1)", "Current version"], ["var(--series-2)", `Previous version (${dateText(RAGAS_PREVIOUS.collectedAt!)}, all ${RAGAS_PREVIOUS.total} questions)`]]} />
+        {COMPARED.map((c) => (
+          <Bars
+            key={c.key}
+            label={c.label}
+            note={c.judge ? `Judge: ${short(c.judge)}${c.partial ? ` · current: ${c.n} of ${RAGAS.total} questions` : ""}` : "not scored"}
+            values={[c.mean, c.before]}
+            pending="Not scored yet"
+            tips={[`${c.label} · current version\n${c.about}\n${c.mean === null ? "Not scored yet" : `Mean ${c.mean.toFixed(3)} over ${c.n} of ${RAGAS.total} questions`}`, `${c.label} · previous version\n${c.about}\nMean ${c.before?.toFixed(3)} over ${RAGAS_PREVIOUS.total} questions`]}
+          />
+        ))}
         <Axis />
-        {!!RAGAS.total && <p className="small ink2" style={{ marginTop: 14 }}>Judged by free-tier LLMs, so treat scores as approximate. To fit their limits, {RAGAS.answerCut} long answers were cut to 2,000 characters and {RAGAS.contextCut} long contexts to 16,000.</p>}
+        {PARTIAL.length > 0 && (
+          <p className="small ink2" style={{ marginTop: 14 }}>
+            {PARTIAL.map((c) => `${c.label} is scored on ${c.n} of ${RAGAS.total} questions so far (${c.mean!.toFixed(2)}); on those same questions the previous version scored ${c.beforeSame!.toFixed(2)}.`).join(" ")}
+          </p>
+        )}
+        <p className="small ink2" style={{ marginTop: 14 }}>Judged by free-tier LLMs on one run, so treat scores as approximate. To fit the judges&rsquo; limits, long answers were cut to 2,000 characters and long contexts to 16,000: {RAGAS.answerCut} answers and {RAGAS.contextCut} contexts for the current version, {RAGAS_PREVIOUS.answerCut} and {RAGAS_PREVIOUS.contextCut} for the previous one.</p>
       </Card>
 
       <div className="section-title">Per-question detail</div>
@@ -70,7 +89,7 @@ export function Evaluation() {
         {tab === "retrieval" ? (
           <Table head={["#", "Question", "True · top 5 reranked", "Same source · top 15", "Same source · top 5", "Same source · reranked"]} num={[0, 2, 3, 4, 5]} rows={SETUP.retrieval.perQuery.map((q) => [q.id, q.question, q.true.top5_rerank.toFixed(2), q.same.top15_vector.toFixed(2), q.same.top5_vector.toFixed(2), q.same.top5_rerank.toFixed(2)])} />
         ) : (
-          <Table head={["#", "Question", ...METRICS.map((m) => m[1])]} num={[0, 2, 3, 4, 5, 6]} rows={GOLDEN.rag_samples.map((g) => [g.id, g.question, ...METRICS.map(([k]) => RAGAS.metrics[k]?.scores[g.id]?.toFixed(2) ?? "—")])} />
+          <Table head={["#", "Question", ...METRICS.map((m) => m[1])]} num={[0, 2, 3, 4, 5]} rows={GOLDEN.rag_samples.map((g) => [g.id, g.question, ...METRICS.map(([k]) => RAGAS.metrics[k]?.scores[g.id]?.toFixed(2) ?? "—")])} />
         )}
       </Card>
     </>

@@ -21,7 +21,7 @@ export function Datasets() {
   return (
     <>
       <Head eyebrow="Datasets" title="What the system was built and tested on">Four datasets, each with one job: real documentation, deliberate noise mixed into it, a hand-written question set for answer quality, and a public benchmark for safety.</Head>
-      <div className="provenance"><Mine when={dateText(SETUP.measuredAt)} /></div>
+      <div className="provenance"><Mine when={dateText(SETUP.indexMeasuredAt)} /></div>
       <Card title="Dataset overview" sub="Which data each experiment uses.">
         <Table head={["Dataset", "Role", "Size", "Used in"]} num={[2]} rows={[
           [<b key="t">True documentation</b>, "What the assistant should answer from", `${TRUE.docs.length} docs · ${TRUE.chunks} chunks`, "Live demo, retrieval"],
@@ -32,7 +32,7 @@ export function Datasets() {
       </Card>
 
       <div className="callout" style={{ marginTop: 16 }}>
-        <b>Known problem:</b> {NOISY.overCap + TRUE.overCap} of {TOTAL_CHUNKS} chunks are longer than the {int(SETUP.cap)}-character limit, the largest {int(NOISY.maxChars)} characters. The splitter in this backend only breaks on blank lines, so most PDFs became one giant chunk. Retrieval therefore faces far less noise than the folder really holds.
+        <b>Known problem:</b> {NOISY.overCap + TRUE.overCap} of {TOTAL_CHUNKS} chunks are longer than the {int(SETUP.cap)}-character limit, the largest {int(NOISY.maxChars)} characters. They are noise documents indexed with the old splitter, which only broke on blank lines. The real documents were re-split with the fixed one; the noise was not (about 3,700 chunks to embed). Retrieval therefore faces far less noise than the folder really holds.
       </div>
 
       <div className="section-title">1 · Knowledge base: true documentation</div>

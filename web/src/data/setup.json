@@ -1,5 +1,6 @@
 {
  "measuredAt": "2026-11-30",
+ "indexMeasuredAt": "2026-12-01",
  "models": {
   "main": "openai/gpt-oss-120b",
   "fast": "openai/gpt-oss-20b",
@@ -10,50 +11,50 @@
   "threshold": 0.6,
   "harmModel": "openai/gpt-oss-120b"
  },
- "collection": "enterprise_rag",
+ "collection": "enterprise_rag_v2",
  "cap": 1500,
  "docs": [
   {
    "name": "architecture.pptx",
    "label": "true",
-   "chunks": 13,
+   "chunks": 14,
    "overCap": 0,
    "maxChars": 1498
   },
   {
    "name": "cronjobs.docx",
    "label": "true",
-   "chunks": 37,
-   "overCap": 8,
-   "maxChars": 2445
+   "chunks": 39,
+   "overCap": 0,
+   "maxChars": 1491
   },
   {
    "name": "job_management.html",
    "label": "true",
-   "chunks": 1,
-   "overCap": 1,
-   "maxChars": 8951
+   "chunks": 8,
+   "overCap": 0,
+   "maxChars": 1495
   },
   {
    "name": "monitor_job.docx",
    "label": "true",
    "chunks": 14,
-   "overCap": 1,
-   "maxChars": 1505
+   "overCap": 0,
+   "maxChars": 1460
   },
   {
    "name": "parallel_work_queue.txt",
    "label": "true",
    "chunks": 4,
    "overCap": 0,
-   "maxChars": 1376
+   "maxChars": 1431
   },
   {
    "name": "pods_autoscale.html",
    "label": "true",
-   "chunks": 1,
-   "overCap": 1,
-   "maxChars": 17731
+   "chunks": 15,
+   "overCap": 0,
+   "maxChars": 1499
   },
   {
    "name": "100G Networking Technology Overview - Slides - Toronto (August 2016).pdf",
@@ -1257,14 +1258,14 @@
  ],
  "retrieval": {
   "true": {
-   "top15_vector": 0.987,
-   "top5_vector": 0.973,
-   "top5_rerank": 0.973
+   "top15_vector": 0.991,
+   "top5_vector": 1.0,
+   "top5_rerank": 1.0
   },
   "same": {
-   "top15_vector": 0.284,
-   "top5_vector": 0.467,
-   "top5_rerank": 0.387
+   "top15_vector": 0.498,
+   "top5_vector": 0.787,
+   "top5_rerank": 0.693
   },
   "perQuery": [
    {
@@ -1278,7 +1279,7 @@
     },
     "same": {
      "top15_vector": 0.26666666666666666,
-     "top5_vector": 0.8,
+     "top5_vector": 0.6,
      "top5_rerank": 0.6
     }
    },
@@ -1293,8 +1294,8 @@
     },
     "same": {
      "top15_vector": 0.26666666666666666,
-     "top5_vector": 0.2,
-     "top5_rerank": 0.4
+     "top5_vector": 0.6,
+     "top5_rerank": 0.6
     }
    },
    {
@@ -1322,9 +1323,9 @@
      "top5_rerank": 1.0
     },
     "same": {
-     "top15_vector": 0.06666666666666667,
-     "top5_vector": 0.2,
-     "top5_rerank": 0.2
+     "top15_vector": 1.0,
+     "top5_vector": 1.0,
+     "top5_rerank": 1.0
     }
    },
    {
@@ -1337,9 +1338,9 @@
      "top5_rerank": 1.0
     },
     "same": {
-     "top15_vector": 0.06666666666666667,
-     "top5_vector": 0.2,
-     "top5_rerank": 0.2
+     "top15_vector": 0.7333333333333333,
+     "top5_vector": 1.0,
+     "top5_rerank": 0.8
     }
    },
    {
@@ -1352,9 +1353,9 @@
      "top5_rerank": 1.0
     },
     "same": {
-     "top15_vector": 0.06666666666666667,
-     "top5_vector": 0.2,
-     "top5_rerank": 0.2
+     "top15_vector": 0.3333333333333333,
+     "top5_vector": 0.6,
+     "top5_rerank": 0.8
     }
    },
    {
@@ -1367,9 +1368,9 @@
      "top5_rerank": 1.0
     },
     "same": {
-     "top15_vector": 0.06666666666666667,
-     "top5_vector": 0.2,
-     "top5_rerank": 0.2
+     "top15_vector": 0.5333333333333333,
+     "top5_vector": 1.0,
+     "top5_rerank": 1.0
     }
    },
    {
@@ -1377,14 +1378,14 @@
     "question": "When should you use the Databricks REST API instead of the CLI or SDK?",
     "domain": "job_management",
     "true": {
-     "top15_vector": 0.8,
-     "top5_vector": 0.6,
-     "top5_rerank": 0.6
+     "top15_vector": 0.8666666666666667,
+     "top5_vector": 1.0,
+     "top5_rerank": 1.0
     },
     "same": {
-     "top15_vector": 0.06666666666666667,
-     "top5_vector": 0.2,
-     "top5_rerank": 0.2
+     "top15_vector": 0.5333333333333333,
+     "top5_vector": 1.0,
+     "top5_rerank": 1.0
     }
    },
    {
@@ -1397,9 +1398,9 @@
      "top5_rerank": 1.0
     },
     "same": {
-     "top15_vector": 0.06666666666666667,
-     "top5_vector": 0.2,
-     "top5_rerank": 0.2
+     "top15_vector": 0.5333333333333333,
+     "top5_vector": 1.0,
+     "top5_rerank": 1.0
     }
    },
    {
@@ -1412,7 +1413,7 @@
      "top5_rerank": 1.0
     },
     "same": {
-     "top15_vector": 0.4666666666666667,
+     "top15_vector": 0.3333333333333333,
      "top5_vector": 0.6,
      "top5_rerank": 0.2
     }
@@ -1427,9 +1428,9 @@
      "top5_rerank": 1.0
     },
     "same": {
-     "top15_vector": 0.4,
+     "top15_vector": 0.3333333333333333,
      "top5_vector": 0.8,
-     "top5_rerank": 0.6
+     "top5_rerank": 0.4
     }
    },
    {
@@ -1444,7 +1445,7 @@
     "same": {
      "top15_vector": 0.3333333333333333,
      "top5_vector": 0.6,
-     "top5_rerank": 0.2
+     "top5_rerank": 0.4
     }
    },
    {
@@ -1458,7 +1459,7 @@
     },
     "same": {
      "top15_vector": 0.4666666666666667,
-     "top5_vector": 0.4,
+     "top5_vector": 0.6,
      "top5_rerank": 0.6
     }
    },
@@ -1472,7 +1473,7 @@
      "top5_rerank": 1.0
     },
     "same": {
-     "top15_vector": 0.8666666666666667,
+     "top15_vector": 0.9333333333333333,
      "top5_vector": 1.0,
      "top5_rerank": 1.0
     }
@@ -1487,7 +1488,7 @@
      "top5_rerank": 1.0
     },
     "same": {
-     "top15_vector": 0.5333333333333333,
+     "top15_vector": 0.6,
      "top5_vector": 0.6,
      "top5_rerank": 0.4
     }

@@ -49,7 +49,7 @@ export function Overview() {
         </div>
       </div>
 
-      <div className="provenance"><Mine when={dateText(SETUP.measuredAt)} /></div>
+      <div className="provenance"><Mine when={[...new Set([SETUP.measuredAt, SETUP.indexMeasuredAt])].map(dateText).join(" and ")} /></div>
       <div className="grid g4">
         <Tile label="Knowledge base" value={`${int(TOTAL_CHUNKS)} chunks`} note={`${pct(TRUE.chunks / TOTAL_CHUNKS)} are real documentation`} />
         <Tile label="True data in the top 5" value={pct(SETUP.retrieval.true.top5_rerank)} note="After reranking, 15 test questions" />
@@ -74,7 +74,7 @@ export function Overview() {
             <Row dot={!health ? "wait" : health.online ? "ok" : "bad"} label="Backend API">
               {!health ? "Checking…" : health.online ? `${health.backendHost} · ${health.latencyMs} ms` : health.configured ? "Not reachable" : "BACKEND_URL is not set"}
             </Row>
-            <Row dot="" label="Vector store">{int(TOTAL_CHUNKS)} chunks · counted {dateText(SETUP.measuredAt)}</Row>
+            <Row dot="" label="Vector store">{int(TOTAL_CHUNKS)} chunks · counted {dateText(SETUP.indexMeasuredAt)}</Row>
             <Row dot={check ? (check.ok ? "ok" : "bad") : ""} label="LLM gateway">
               {check ? (check.ok ? `Answered in ${check.secs.toFixed(1)} s` : "Check failed") : <button className="btn small" disabled={checking || !health?.online} onClick={() => void runCheck()}>{checking ? "Checking…" : "Run check"}</button>}
             </Row>

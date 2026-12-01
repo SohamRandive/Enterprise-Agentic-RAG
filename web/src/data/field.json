@@ -7,7 +7,7 @@
    "ext": "pptx",
    "type": "true",
    "bytes": 2801809,
-   "indexedChunks": 13
+   "indexedChunks": 14
   },
   {
    "id": 1,
@@ -16,7 +16,7 @@
    "ext": "docx",
    "type": "true",
    "bytes": 65767,
-   "indexedChunks": 37
+   "indexedChunks": 39
   },
   {
    "id": 2,
@@ -25,7 +25,7 @@
    "ext": "html",
    "type": "true",
    "bytes": 14679,
-   "indexedChunks": 1
+   "indexedChunks": 8
   },
   {
    "id": 3,
@@ -52,7 +52,7 @@
    "ext": "html",
    "type": "true",
    "bytes": 26578,
-   "indexedChunks": 1
+   "indexedChunks": 15
   },
   {
    "id": 6,

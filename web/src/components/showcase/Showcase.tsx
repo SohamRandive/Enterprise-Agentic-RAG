@@ -99,7 +99,7 @@ export function Showcase() {
           </div>
           <div className="status-strip" role="status">
             <span className="pill"><span className={`dot ${backend}`} />{backend === "ok" ? "Backend online" : backend === "bad" ? "Backend offline" : "Checking backend"}</span>
-            <span className="pill" data-tip={`Counted on ${dateText(SETUP.measuredAt)}. The backend has no live count endpoint.`}><span className="dot" />{int(TOTAL_CHUNKS)} chunks</span>
+            <span className="pill" data-tip={`Counted on ${dateText(SETUP.indexMeasuredAt)}. The backend has no live count endpoint.`}><span className="dot" />{int(TOTAL_CHUNKS)} chunks</span>
             <span className="pill"><span className={`dot ${gateway}`} />{gateway === "ok" ? "Gateway answered" : gateway === "bad" ? "Gateway failed" : "Gateway not checked"}</span>
           </div>
           <button id="themeBtn" className="icon-btn" onClick={cycleTheme} aria-label={`Theme: ${theme}. Switch theme`}>

@@ -60,7 +60,7 @@ def process_file(file_path: str, filename: str, source_type: str):
                 return
 
             # 2. Chunk text
-            chunks = chunk_text(full_text)
+            chunks = chunk_text(full_text, title=os.path.splitext(filename)[0].replace("_", " "))
             if not chunks:
                 return
 

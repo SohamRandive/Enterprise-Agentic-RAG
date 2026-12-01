@@ -39,12 +39,23 @@ def generate_node(state: AgentState):
             if len(full_context) + len(doc) < max_context_chars:
                 full_context += doc + "\n\n"
             else:
-                logfire.warning("Context truncated to fit Groq TPM limits.")
-                break
+                # Skip only this chunk: stopping here would also drop the shorter ones after it
+                logfire.warning("Context chunk skipped to fit Groq TPM limits.")
 
         prompt = f"""
         You are a Senior Technical Architect.
-        Answer the question using the TECHNICAL CONTEXT provided.
+        Answer the USER QUESTION using ONLY the TECHNICAL CONTEXT below.
+
+        RULES:
+        1. State only what the TECHNICAL CONTEXT says. Do not add facts, commands, default
+           values, examples or tips from general knowledge, even if you are sure of them.
+        2. Answer exactly what was asked, directly, and as briefly as the question allows.
+           Quote the commands, field names and values from the context that the answer needs.
+           No extra sections, tables, background or alternatives that were not asked for.
+        3. If the context covers only part of the question, answer that part and say what is
+           not covered. If it covers none of it, say that the indexed documentation does not
+           cover this topic and stop.
+        4. Facts the user stated about themselves may be taken from the CONVERSATION HISTORY.
 
         TECHNICAL CONTEXT:
         {full_context}

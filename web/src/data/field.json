@@ -1,0 +1,588 @@
+{
+ "docs": [
+  {
+   "id": 0,
+   "name": "architecture.pptx",
+   "title": "architecture",
+   "ext": "pptx",
+   "type": "true",
+   "bytes": 2801809,
+   "indexedChunks": 13
+  },
+  {
+   "id": 1,
+   "name": "cronjobs.docx",
+   "title": "cronjobs",
+   "ext": "docx",
+   "type": "true",
+   "bytes": 65767,
+   "indexedChunks": 37
+  },
+  {
+   "id": 2,
+   "name": "job_management.html",
+   "title": "job_management",
+   "ext": "html",
+   "type": "true",
+   "bytes": 14679,
+   "indexedChunks": 1
+  },
+  {
+   "id": 3,
+   "name": "monitor_job.docx",
+   "title": "monitor_job",
+   "ext": "docx",
+   "type": "true",
+   "bytes": 25945,
+   "indexedChunks": 14
+  },
+  {
+   "id": 4,
+   "name": "parallel_work_queue.txt",
+   "title": "parallel_work_queue",
+   "ext": "txt",
+   "type": "true",
+   "bytes": 5132,
+   "indexedChunks": 4
+  },
+  {
+   "id": 5,
+   "name": "pods_autoscale.html",
+   "title": "pods_autoscale",
+   "ext": "html",
+   "type": "true",
+   "bytes": 26578,
+   "indexedChunks": 1
+  },
+  {
+   "id": 6,
+   "name": "100G Networking Technology Overview - Slides - Toronto (August 2016).pdf",
+   "title": "100G Networking Technology Overview - Slides - Toronto (August 2016)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 1516903,
+   "indexedChunks": 6
+  },
+  {
+   "id": 7,
+   "name": "2018 CppCon Unwinding the Stack - Exploring how C++ Exceptions work on Windows - James McNellis.pdf",
+   "title": "2018 CppCon Unwinding the Stack - Exploring how C++ Exceptions work on Windows - James McNellis",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 1164143,
+   "indexedChunks": 21
+  },
+  {
+   "id": 8,
+   "name": "37 Million Compilations - Investigating Novice Programming Mistakes in Large-Scale Student Data (fp1187-altadmri).pdf",
+   "title": "37 Million Compilations - Investigating Novice Programming Mistakes in Large-Scale Student Data (fp1187-altadmri)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 459589,
+   "indexedChunks": 1
+  },
+  {
+   "id": 9,
+   "name": "5-Level Paging and 5-Level EPT - Intel - Revision 1.0 (December, 2016).pdf",
+   "title": "5-Level Paging and 5-Level EPT - Intel - Revision 1.0 (December, 2016)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 199550,
+   "indexedChunks": 1
+  },
+  {
+   "id": 10,
+   "name": "5-Level Paging and 5-Level EPT - Intel - Revision 1.1 (May, 2017).pdf",
+   "title": "5-Level Paging and 5-Level EPT - Intel - Revision 1.1 (May, 2017)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 187398,
+   "indexedChunks": 1
+  },
+  {
+   "id": 11,
+   "name": "A Block-sorting Lossless Data Compression Algorithm - May 10th, 1994 (SRC-RR-124).pdf",
+   "title": "A Block-sorting Lossless Data Compression Algorithm - May 10th, 1994 (SRC-RR-124)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 108608,
+   "indexedChunks": 1
+  },
+  {
+   "id": 12,
+   "name": "A Brief Introduction to Neural Networks (neuronalenetze-en-zeta2-2col-dkrieselcom).pdf",
+   "title": "A Brief Introduction to Neural Networks (neuronalenetze-en-zeta2-2col-dkrieselcom)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 6358127,
+   "indexedChunks": 4
+  },
+  {
+   "id": 13,
+   "name": "A Brief Introduction to the Standard Annotation Language (SAL) - 2006.pdf",
+   "title": "A Brief Introduction to the Standard Annotation Language (SAL) - 2006",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 358744,
+   "indexedChunks": 1
+  },
+  {
+   "id": 14,
+   "name": "A Brief Tutorial on Database Queries, Data Mining, and OLAP (hamel-197-manuscript-final).pdf",
+   "title": "A Brief Tutorial on Database Queries, Data Mining, and OLAP (hamel-197-manuscript-final)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 207314,
+   "indexedChunks": 1
+  },
+  {
+   "id": 15,
+   "name": "A Case Study in Optimizing HTM-Enabled Dynamic Data Structures - Patricia Tries (2015).pdf",
+   "title": "A Case Study in Optimizing HTM-Enabled Dynamic Data Structures - Patricia Tries (2015)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 325479,
+   "indexedChunks": 1
+  },
+  {
+   "id": 16,
+   "name": "A Catalogue of Optimizing Transformations (1971-allen-catalog).pdf",
+   "title": "A Catalogue of Optimizing Transformations (1971-allen-catalog)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 2346760,
+   "indexedChunks": 18
+  },
+  {
+   "id": 17,
+   "name": "A Comparison of Programming Languages in Economics (16-Jun-2014).pdf",
+   "title": "A Comparison of Programming Languages in Economics (16-Jun-2014)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 211355,
+   "indexedChunks": 1
+  },
+  {
+   "id": 18,
+   "name": "A Comparison of Software and Hardware Techniques for x86 Virtualization - Oct 2015 (asplos235_adams).pdf",
+   "title": "A Comparison of Software and Hardware Techniques for x86 Virtualization - Oct 2015 (asplos235_adams)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 156844,
+   "indexedChunks": 1
+  },
+  {
+   "id": 19,
+   "name": "A Forensic Analysis of CSG 11 Encounter with an Anomalous Aerial Vehicle.pdf",
+   "title": "A Forensic Analysis of CSG 11 Encounter with an Anomalous Aerial Vehicle",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 23669057,
+   "indexedChunks": 2
+  },
+  {
+   "id": 20,
+   "name": "A Framework for Building Extensible C++ Class Libraries - 1993.pdf",
+   "title": "A Framework for Building Extensible C++ Class Libraries - 1993",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 85503,
+   "indexedChunks": 1
+  },
+  {
+   "id": 21,
+   "name": "A GPU-friendly Skiplist Algorith - 2014 (GPUSkiplist).pdf",
+   "title": "A GPU-friendly Skiplist Algorith - 2014 (GPUSkiplist)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 2336905,
+   "indexedChunks": 1
+  },
+  {
+   "id": 22,
+   "name": "A History of Modern 64-bit Computing - Feb 2007 (CSEP590A).pdf",
+   "title": "A History of Modern 64-bit Computing - Feb 2007 (CSEP590A)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 568047,
+   "indexedChunks": 1
+  },
+  {
+   "id": 23,
+   "name": "A Journey in Creating an Operating System Kernel - The 539Kernel Book (Nov 2022).html",
+   "title": "A Journey in Creating an Operating System Kernel - The 539Kernel Book (Nov 2022)",
+   "ext": "html",
+   "type": "noisy",
+   "bytes": 7715,
+   "indexedChunks": 1
+  },
+  {
+   "id": 24,
+   "name": "A Journey in Creating an Operating System Kernel - The 539Kernel Book (Nov 2022).pdf",
+   "title": "A Journey in Creating an Operating System Kernel - The 539Kernel Book (Nov 2022)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 1858017,
+   "indexedChunks": 1
+  },
+  {
+   "id": 25,
+   "name": "A Journey in Creating an Operating System Kernel - The 539Kernel Book (Nov 2022).txt",
+   "title": "A Journey in Creating an Operating System Kernel - The 539Kernel Book (Nov 2022)",
+   "ext": "txt",
+   "type": "noisy",
+   "bytes": 11067,
+   "indexedChunks": 8
+  },
+  {
+   "id": 26,
+   "name": "A Little Journey Inside Windows Memory.pdf",
+   "title": "A Little Journey Inside Windows Memory",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 822345,
+   "indexedChunks": 1
+  },
+  {
+   "id": 27,
+   "name": "A Locality-Sensitive Hash for Real Vectors (10.1.1.215.7690).pdf",
+   "title": "A Locality-Sensitive Hash for Real Vectors (10.1.1.215.7690)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 927704,
+   "indexedChunks": 1
+  },
+  {
+   "id": 28,
+   "name": "A Lock-Free Wait-Free Hash Table - Slides (070221_LockFreeHash).pdf",
+   "title": "A Lock-Free Wait-Free Hash Table - Slides (070221_LockFreeHash)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 934238,
+   "indexedChunks": 1
+  },
+  {
+   "id": 29,
+   "name": "A Look at Intel's Dataplane Development Kit (2014).pdf",
+   "title": "A Look at Intel's Dataplane Development Kit (2014)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 740232,
+   "indexedChunks": 1
+  },
+  {
+   "id": 30,
+   "name": "A Malloc Tutorial (Feb 16, 2009).pdf",
+   "title": "A Malloc Tutorial (Feb 16, 2009)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 208991,
+   "indexedChunks": 1
+  },
+  {
+   "id": 31,
+   "name": "A Mathematical Theory of Communication (1948).pdf",
+   "title": "A Mathematical Theory of Communication (1948)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 374609,
+   "indexedChunks": 1
+  },
+  {
+   "id": 32,
+   "name": "A Mathematical Theory of Communication (1948).pptx",
+   "title": "A Mathematical Theory of Communication (1948)",
+   "ext": "pptx",
+   "type": "noisy",
+   "bytes": 34765,
+   "indexedChunks": 6
+  },
+  {
+   "id": 33,
+   "name": "A Mathematician's Lament - Paul Lockhart.pdf",
+   "title": "A Mathematician's Lament - Paul Lockhart",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 400277,
+   "indexedChunks": 1
+  },
+  {
+   "id": 34,
+   "name": "A Method for the Construction of Minimum-Redundancy Codes - Huffman (1952).pdf",
+   "title": "A Method for the Construction of Minimum-Redundancy Codes - Huffman (1952)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 331643,
+   "indexedChunks": 1
+  },
+  {
+   "id": 35,
+   "name": "A NUMA API for Linux - Novell (2005).html",
+   "title": "A NUMA API for Linux - Novell (2005)",
+   "ext": "html",
+   "type": "noisy",
+   "bytes": 7674,
+   "indexedChunks": 1
+  },
+  {
+   "id": 36,
+   "name": "A NUMA API for Linux - Novell (2005).pdf",
+   "title": "A NUMA API for Linux - Novell (2005)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 517898,
+   "indexedChunks": 1
+  },
+  {
+   "id": 37,
+   "name": "A NUMA API for Linux - Novell (2005).txt",
+   "title": "A NUMA API for Linux - Novell (2005)",
+   "ext": "txt",
+   "type": "noisy",
+   "bytes": 11174,
+   "indexedChunks": 9
+  },
+  {
+   "id": 38,
+   "name": "A Nanopass Framework for Compiler Education.pdf",
+   "title": "A Nanopass Framework for Compiler Education",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 216415,
+   "indexedChunks": 1
+  },
+  {
+   "id": 39,
+   "name": "A Neural Probabilistic Language Model (bengio03a).pdf",
+   "title": "A Neural Probabilistic Language Model (bengio03a)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 140095,
+   "indexedChunks": 1
+  },
+  {
+   "id": 40,
+   "name": "A New Algorithm for Data Compression (1994).html",
+   "title": "A New Algorithm for Data Compression (1994)",
+   "ext": "html",
+   "type": "noisy",
+   "bytes": 7715,
+   "indexedChunks": 1
+  },
+  {
+   "id": 41,
+   "name": "A New Algorithm for Data Compression (1994).pdf",
+   "title": "A New Algorithm for Data Compression (1994)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 275148,
+   "indexedChunks": 1
+  },
+  {
+   "id": 42,
+   "name": "A New Basis for Shifters in General-Purpose Processors for Existing and Advanced Bit Manipulations - 2009 (IEEE_TC09_NewBasisForShifters).pdf",
+   "title": "A New Basis for Shifters in General-Purpose Processors for Existing and Advanced Bit Manipulations - 2009 (IEEE_TC09_NewBasisForShifters)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 4646579,
+   "indexedChunks": 4
+  },
+  {
+   "id": 43,
+   "name": "A Novel Hybrid Quicksort Algorithm Vectorized using AVX-512 on Intel Skylake (1704.08579).pdf",
+   "title": "A Novel Hybrid Quicksort Algorithm Vectorized using AVX-512 on Intel Skylake (1704.08579)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 507664,
+   "indexedChunks": 1
+  },
+  {
+   "id": 44,
+   "name": "A Novel Hybrid Quicksort Algorithm Vectorized using AVX-512 on Intel Skylake - 2017 (Paper_44-A_Novel_Hybrid_Quicksort_Algorithm_Vectorized).pdf",
+   "title": "A Novel Hybrid Quicksort Algorithm Vectorized using AVX-512 on Intel Skylake - 2017 (Paper_44-A_Novel_Hybrid_Quicksort_Algorithm_Vectorized)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 681763,
+   "indexedChunks": 1
+  },
+  {
+   "id": 45,
+   "name": "A Parallel Page Cache- IOPS and Caching for Multicore Systems.pdf",
+   "title": "A Parallel Page Cache- IOPS and Caching for Multicore Systems",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 138811,
+   "indexedChunks": 1
+  },
+  {
+   "id": 46,
+   "name": "A Pattern Language - Alexander.pdf",
+   "title": "A Pattern Language - Alexander",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 11985208,
+   "indexedChunks": 0
+  },
+  {
+   "id": 47,
+   "name": "A Pattern Language - Alexander.txt",
+   "title": "A Pattern Language - Alexander",
+   "ext": "txt",
+   "type": "noisy",
+   "bytes": 11133,
+   "indexedChunks": 8
+  },
+  {
+   "id": 48,
+   "name": "A PlusCal User's Manual - C-Syntax Version 1.8 (31 Aug 2018).pdf",
+   "title": "A PlusCal User's Manual - C-Syntax Version 1.8 (31 Aug 2018)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 551215,
+   "indexedChunks": 1
+  },
+  {
+   "id": 49,
+   "name": "A Practical Guide to Support Vector Classification.pdf",
+   "title": "A Practical Guide to Support Vector Classification",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 297323,
+   "indexedChunks": 1
+  },
+  {
+   "id": 50,
+   "name": "A Practical Minimal Perfect Hashing Method (2005).pdf",
+   "title": "A Practical Minimal Perfect Hashing Method (2005)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 213497,
+   "indexedChunks": 1
+  },
+  {
+   "id": 51,
+   "name": "A Primer on Memory Consistency and Cache Coherence (10.1.1.225.9278).pdf",
+   "title": "A Primer on Memory Consistency and Cache Coherence (10.1.1.225.9278)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 12640318,
+   "indexedChunks": 1
+  },
+  {
+   "id": 52,
+   "name": "A Primer on Memory Consistency and Cache Coherence - 2nd Edition.pdf",
+   "title": "A Primer on Memory Consistency and Cache Coherence - 2nd Edition",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 4877958,
+   "indexedChunks": 1
+  },
+  {
+   "id": 53,
+   "name": "A Probabilistic Theory of Deep Learning (1504.00641v1).pdf",
+   "title": "A Probabilistic Theory of Deep Learning (1504.00641v1)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 6226320,
+   "indexedChunks": 1
+  },
+  {
+   "id": 54,
+   "name": "A Probabilistic Theory of Deep Learning.pptx",
+   "title": "A Probabilistic Theory of Deep Learning",
+   "ext": "pptx",
+   "type": "noisy",
+   "bytes": 34826,
+   "indexedChunks": 6
+  },
+  {
+   "id": 55,
+   "name": "A Proposal for Hardware Assisted Arithmetic Overflow Detection - 2010 - Slides (Mihocka-Troeger-CGO-WISH-2010_final).docx",
+   "title": "A Proposal for Hardware Assisted Arithmetic Overflow Detection - 2010 - Slides (Mihocka-Troeger-CGO-WISH-2010_final)",
+   "ext": "docx",
+   "type": "noisy",
+   "bytes": 37782,
+   "indexedChunks": 1
+  },
+  {
+   "id": 56,
+   "name": "A Proposal for Hardware Assisted Arithmetic Overflow Detection - 2010 - Slides (Mihocka-Troeger-CGO-WISH-2010_final).pdf",
+   "title": "A Proposal for Hardware Assisted Arithmetic Overflow Detection - 2010 - Slides (Mihocka-Troeger-CGO-WISH-2010_final)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 408023,
+   "indexedChunks": 1
+  },
+  {
+   "id": 57,
+   "name": "A Proposal for Hardware Assisted Arithmetic Overflow Detection for Array and Bitfield Operations (LazyOverflowDetect_Final).pdf",
+   "title": "A Proposal for Hardware Assisted Arithmetic Overflow Detection for Array and Bitfield Operations (LazyOverflowDetect_Final)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 286284,
+   "indexedChunks": 1
+  },
+  {
+   "id": 58,
+   "name": "A Quick Guide To LaTeX.pdf",
+   "title": "A Quick Guide To LaTeX",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 204106,
+   "indexedChunks": 1
+  },
+  {
+   "id": 59,
+   "name": "A Relational Model of Data for Large Shared Data Banks - E.F. Codd (1970).pdf",
+   "title": "A Relational Model of Data for Large Shared Data Banks - E.F. Codd (1970)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 1462855,
+   "indexedChunks": 1
+  },
+  {
+   "id": 60,
+   "name": "A Theoretical Framework for Back-Propagation (2001).pdf",
+   "title": "A Theoretical Framework for Back-Propagation (2001)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 6465724,
+   "indexedChunks": 1
+  },
+  {
+   "id": 61,
+   "name": "A Tool for the Symbolic Execution of Linux Binaries - PySymemu (Slides).pdf",
+   "title": "A Tool for the Symbolic Execution of Linux Binaries - PySymemu (Slides)",
+   "ext": "pdf",
+   "type": "noisy",
+   "bytes": 776282,
+   "indexedChunks": 4
+  },
+  {
+   "id": 62,
+   "name": "A Trip Through The Graphics Pipeline - All (2011).docx",
+   "title": "A Trip Through The Graphics Pipeline - All (2011)",
+   "ext": "docx",
+   "type": "noisy",
+   "bytes": 861793,
+   "indexedChunks": 64
+  },
+  {
+   "id": 63,
+   "name": "README.txt",
+   "title": "README",
+   "ext": "txt",
+   "type": "noisy",
+   "bytes": 291,
+   "indexedChunks": 1
+  }
+ ],
+ "domainDoc": {
+  "parallel_work_queue": 4,
+  "pods_autoscale": 5,
+  "job_management": 2,
+  "cronjobs": 1,
+  "monitor_job": 3
+ },
+ "generatedFrom": "processed_data + DATA (read-only)"
+}

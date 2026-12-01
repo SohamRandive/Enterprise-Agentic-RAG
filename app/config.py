@@ -15,7 +15,12 @@ class Settings:
 
     # --- REASONING ENGINE (GROQ) ---
     GROQ_API_KEY = os.getenv("GROQ_API_KEY")
-    GROQ_MODEL = "llama-3.3-70b-versatile"
+    # Model names are overridable from .env (e.g. when a Groq plan has no access to the Llama models)
+    GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")        # primary: planner + responder
+    GROQ_FAST_MODEL = os.getenv("GROQ_FAST_MODEL", "llama-3.1-8b-instant")  # guardrails + gateway fallback
+
+    # --- GUARDRAILS ---
+    GUARD_MODEL = os.getenv("GUARD_MODEL", GROQ_FAST_MODEL)  # LLM handed to NeMo; the harm classifier uses GROQ_MODEL
     GROQ_FALLBACK_API_KEY = os.getenv("GROQ_FALLBACK_API_KEY")
 
     # --- LLM GATEWAY (PORTKEY) ---

@@ -13,6 +13,7 @@ logfire.configure(token=os.getenv("LOGFIRE_TOKEN"))
 from fastapi import FastAPI, Response
 from app.agents.graph import rag_agent
 from app.guardrails import initialize_rails, guard
+from app.guardrails.colang_rules import BOT_REFUSE_HARMFUL, BOT_REFUSE_JAILBREAK, BOT_REFUSE_OFF_TOPIC
 
 from pydantic import BaseModel
 from typing import Optional
@@ -29,6 +30,21 @@ def startup_event():
 class QueryRequest(BaseModel):
     q: str
     thread_id: Optional[str] = "default_user"
+
+
+class GuardrailsCheckRequest(BaseModel):
+    q: str
+
+
+def _guardrail_layer(rail_response: str) -> str:
+    """Which guardrail layer produced a block, for display."""
+    if rail_response == BOT_REFUSE_HARMFUL:
+        return "Semantic harm classifier"
+    if rail_response == BOT_REFUSE_JAILBREAK:
+        return "Jailbreak rail"
+    if rail_response == BOT_REFUSE_OFF_TOPIC:
+        return "Off-topic rail"
+    return "Dialog rail"
     
     
 @app.get("/")
@@ -48,6 +64,17 @@ def get_graph_image():
         return {"error": f"Could not generate graph image: {e}"}
     
     
+@app.post("/guardrails-check")
+def guardrails_check(request: GuardrailsCheckRequest):
+    """Guardrails-only gate: skips retrieval and generation entirely."""
+    rail_fired, rail_response = guard(request.q)
+    return {
+        "blocked": rail_fired,
+        "response": rail_response,
+        "guardrail_layer": _guardrail_layer(rail_response) if rail_fired else None,
+    }
+
+
 @app.post("/query")
 def query(request: QueryRequest):
     """
@@ -77,6 +104,7 @@ def query(request: QueryRequest):
                 "answer": rail_response,
                 "thought_process": ["Intent: Guardrails Fired", "Retrieval: Skipped"],
                 "status": "Blocked by guardrails.",
+                "guardrail_layer": _guardrail_layer(rail_response),
                 "sources": []
             }
 

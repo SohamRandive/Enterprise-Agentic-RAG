@@ -47,7 +47,8 @@ nemoguardrails              # NVIDIA NeMo Guardrails for input/output safety rai
 langchain-nvidia-ai-endpoints # LangChain integration with NVIDIA AI Endpoints
 
 # --- LLM GATEWAY ---
-portkey-ai                  # Portkey Gateway for unified LLM routing, fallbacks & observability
+litellm                     # LiteLLM Router: Groq routing, 70B→8B fallback, retries, response cache
+portkey-ai                  # Previous gateway — used only by notebooks/02_llm_gateway*
 
 # --- EVALUATION (EVALS) ---
 ragas                       # RAG-specific evaluation metrics (Faithfulness, Relevancy, Recall)
